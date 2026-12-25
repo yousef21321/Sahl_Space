@@ -1,0 +1,80 @@
+name: sahl-space
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sahl_backend
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html
+      - ./backend/docker/php-uploads.ini:/usr/local/etc/php/conf.d/php-uploads.ini
+      - ./docker/start.sh:/start.sh
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: /start.sh
+    environment:
+      - APP_NAME=Sahl Space
+      - APP_URL=http://localhost:8000
+      - PAYMOB_CALLBACK_URL=http://localhost:8000/api/paymob/callback
+      - PAYMOB_REDIRECT_URL=http://localhost:5173/#/payment/callback
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=sahl_space
+      - DB_USERNAME=sahl_space
+      - DB_PASSWORD=sahl_secret
+
+  db:
+    image: mysql:8.0
+    container_name: sahl_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: sahl_space
+      MYSQL_USER: sahl_space
+      MYSQL_PASSWORD: sahl_secret
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - sahl_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 60s
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: sahl_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_ABSOLUTE_URI: http://localhost:8080/
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+  frontend:
+    image: node:22
+    container_name: sahl_frontend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - app
+
+volumes:
+  sahl_db_data:
