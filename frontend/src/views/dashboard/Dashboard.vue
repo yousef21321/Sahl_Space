@@ -5,7 +5,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useCartStore } from '@/stores/cart'
 import { useToastStore } from '@/stores/toast'
 import { formatProductPrice } from '@/utils/price'
-import { imageSrcSet, thumbImageUrl } from '@/utils/image'
+import { imageSrcSet, imageUrl, thumbImageUrl } from '@/utils/image'
 import api from '@/api'
 import StarRating from '@/components/StarRating.vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
@@ -111,7 +111,7 @@ const features = computed(() => (featureKeys[role.value] || featureKeys.user).ma
 const productImage = (product) => {
   const img = product.images?.[0]
   if (img && img.image_url) {
-    return `/storage/${img.image_url}`
+    return imageUrl(img.image_url)
   }
   return null
 }
