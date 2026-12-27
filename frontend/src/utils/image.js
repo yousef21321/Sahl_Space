@@ -1,6 +1,12 @@
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+
 export function imageUrl(path) {
   if (!path) return ''
-  return `/storage/${path}`
+  if (/^https?:\/\//i.test(path)) return path
+  const clean = String(path).replace(/^\/+/, '')
+  // Avoid double-prefix if path already includes storage/
+  const storagePath = clean.startsWith('storage/') ? clean : `storage/${clean}`
+  return API_BASE ? `${API_BASE}/${storagePath}` : `/${storagePath}`
 }
 
 export function thumbImageUrl(image) {
