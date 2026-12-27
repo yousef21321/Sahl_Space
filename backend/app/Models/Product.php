@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     protected $fillable = [
-        'name', 'slug', 'description', 'product_type', 'price_egp', 'price_usd',
+        'name', 'slug', 'description', 'product_type', 'product_type_id', 'price_egp', 'price_usd',
         'fake_price_egp', 'fake_price_usd',
         'platform_commission_egp', 'platform_commission_usd',
         'designer_price_egp', 'designer_price_usd',
@@ -50,6 +50,11 @@ class Product extends Model
     public function mainCategory()
     {
         return $this->belongsTo(MainCategory::class, 'main_category_id');
+    }
+
+    public function productTypeRef()
+    {
+        return $this->belongsTo(ProductType::class, 'product_type_id');
     }
 
     public function ticket()

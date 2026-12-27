@@ -138,6 +138,7 @@ function emptyForm() {
     slug: '',
     description: '',
     product_type: 'physical',
+    product_type_id: '',
     main_category_id: '',
     price_egp: 0,
     price_usd: 0,
@@ -168,6 +169,7 @@ function emptyForm() {
 
 const materials = ref([])
 const availableManufacturingMethods = ref([])
+const productTypes = ref([])
 
 async function fetchMaterials() {
   try {
@@ -196,6 +198,29 @@ async function fetchMainCategories() {
   } catch (_) {}
 }
 
+async function fetchProductTypes() {
+  try {
+    const { data } = await api.get('/api/product-types')
+    productTypes.value = Array.isArray(data) ? data : (data.data || [])
+  } catch (_) {
+    productTypes.value = []
+  }
+}
+
+function onProductTypeChange() {
+  const selected = productTypes.value.find(t => String(t.id) === String(form.value.product_type_id))
+  if (selected) {
+    form.value.product_type = selected.kind // keep behavior for existing UI logic
+  } else if (!form.value.product_type) {
+    form.value.product_type = 'physical'
+  }
+}
+
+const selectedProductTypeKind = computed(() => {
+  const selected = productTypes.value.find(t => String(t.id) === String(form.value.product_type_id))
+  return selected?.kind || form.value.product_type || 'physical'
+})
+
 watch(() => form.value.material, async (val) => {
   form.value.manufacturing_method = ''
   form.value.manufacturing_method_other = ''
@@ -220,6 +245,12 @@ async function fetchProducts() {
 
 function openCreate() {
   form.value = emptyForm()
+  // default to physical type if available
+  const physical = productTypes.value.find(t => t.kind === 'physical') || productTypes.value[0]
+  if (physical) {
+    form.value.product_type_id = physical.id
+    form.value.product_type = physical.kind
+  }
   productPoints.value = []
   newImages.value = []
   newImagePreviews.value = []
@@ -232,10 +263,19 @@ function openEdit(product) {
   form.value = {
     ...emptyForm(),
     ...product,
+    product_type_id: product.product_type_id || '',
     sku: product.inventory?.sku || '',
     digital_specs: (product.digital_specs && typeof product.digital_specs === 'object')
       ? { ...defaultSpecs, ...product.digital_specs }
       : defaultSpecs,
+  }
+  // If no product_type_id but has legacy product_type, try to map
+  if (!form.value.product_type_id && form.value.product_type) {
+    const match = productTypes.value.find(t => t.kind === form.value.product_type || t.slug === form.value.product_type)
+    if (match) {
+      form.value.product_type_id = match.id
+      form.value.product_type = match.kind
+    }
   }
   productPoints.value = parseDescriptionToPoints(product.description)
   newImages.value = []
@@ -275,14 +315,16 @@ function convertUsdToEgp() {
 async function save() {
   saving.value = true
   try {
+    const kind = selectedProductTypeKind.value
     if (editing.value) {
       const payload = {
         name: form.value.name,
         slug: form.value.slug || slugify(form.value.name),
-        product_type: form.value.product_type,
+        product_type: kind,
         status: form.value.status || 'published',
         description: pointsToDescription(productPoints.value),
       }
+      if (form.value.product_type_id) payload.product_type_id = form.value.product_type_id
       if (form.value.main_category_id) payload.main_category_id = form.value.main_category_id
       if (form.value.price_egp) payload.price_egp = form.value.price_egp
       if (form.value.price_usd) payload.price_usd = form.value.price_usd
@@ -296,10 +338,10 @@ async function save() {
       if (form.value.manufacturing_method) {
         payload.manufacturing_method = form.value.manufacturing_method === 'other' ? (form.value.manufacturing_method_other || 'other') : form.value.manufacturing_method
       }
-      if (form.value.product_type === 'physical' && form.value.sku) {
+      if (kind === 'physical' && form.value.sku) {
         payload.sku = form.value.sku
       }
-      if (form.value.product_type === 'digital' && form.value.digital_specs) {
+      if (kind === 'digital' && form.value.digital_specs) {
         payload.digital_specs = form.value.digital_specs
       }
       if (form.value.star_rating !== undefined && form.value.star_rating !== null) payload.star_rating = form.value.star_rating
@@ -310,7 +352,8 @@ async function save() {
       const fd = new FormData()
       fd.append('name', form.value.name)
       fd.append('slug', form.value.slug || slugify(form.value.name))
-      fd.append('product_type', form.value.product_type)
+      fd.append('product_type', kind)
+      if (form.value.product_type_id) fd.append('product_type_id', form.value.product_type_id)
       fd.append('status', form.value.status || 'published')
       if (form.value.main_category_id) fd.append('main_category_id', form.value.main_category_id)
       if (form.value.description || productPoints.value.length) {
@@ -324,14 +367,14 @@ async function save() {
       if (form.value.publish_date) fd.append('publish_date', form.value.publish_date)
       if (form.value.country_availability) fd.append('country_availability', form.value.country_availability)
       if (form.value.type_sample) fd.append('type_sample', form.value.type_sample)
-      if (form.value.product_type === 'digital' && form.value.digital_specs) {
+      if (kind === 'digital' && form.value.digital_specs) {
         fd.append('digital_specs', JSON.stringify(form.value.digital_specs))
       }
       if (form.value.material) fd.append('material', form.value.material)
       if (form.value.manufacturing_method) {
         fd.append('manufacturing_method', form.value.manufacturing_method === 'other' ? (form.value.manufacturing_method_other || 'other') : form.value.manufacturing_method)
       }
-      if (form.value.product_type === 'physical' && form.value.sku) {
+      if (kind === 'physical' && form.value.sku) {
         fd.append('sku', form.value.sku)
       }
       fd.append('star_rating', form.value.star_rating || 0)
@@ -624,6 +667,7 @@ onMounted(() => {
   fetchProducts()
   fetchMaterials()
   fetchMainCategories()
+  fetchProductTypes()
   if (!authStore.exchangeRate) authStore.fetchExchangeRate()
 })
 </script>
@@ -692,7 +736,7 @@ onMounted(() => {
                 </CTableDataCell>
                 <CTableDataCell class="fw-semibold">{{ p.name }}</CTableDataCell>
                 <CTableDataCell>
-                  <CBadge :color="p.product_type === 'digital' ? 'info' : 'success'">{{ $t('products.' + p.product_type) }}</CBadge>
+                  <CBadge :color="p.product_type === 'digital' ? 'info' : 'success'">{{ p.product_type_ref?.name || $t('products.' + p.product_type) }}</CBadge>
                 </CTableDataCell>
                 <CTableDataCell>{{ adminProductPrice(p) }}</CTableDataCell>                <CTableDataCell>
                   <CBadge :color="p.status === 'published' ? 'success' : 'secondary'">{{ $t('admin_products.' + p.status) }}</CBadge>
@@ -738,7 +782,7 @@ onMounted(() => {
               </CTableDataCell>
               <CTableDataCell class="fw-semibold">{{ p.name }}</CTableDataCell>
               <CTableDataCell>
-                <CBadge :color="p.product_type === 'digital' ? 'info' : 'success'">{{ $t('products.' + p.product_type) }}</CBadge>
+                <CBadge :color="p.product_type === 'digital' ? 'info' : 'success'">{{ p.product_type_ref?.name || $t('products.' + p.product_type) }}</CBadge>
               </CTableDataCell>
               <CTableDataCell>{{ formatPrice(p) }}</CTableDataCell>
               <CTableDataCell>
@@ -790,10 +834,15 @@ onMounted(() => {
           </CCol>
           <CCol :sm="6" class="mb-3">
             <CFormLabel class="fw-semibold">{{ $t('admin_products.type') }}</CFormLabel>
-            <CFormSelect v-model="form.product_type">
-              <option value="physical">{{ $t('products.physical') }}</option>
-              <option value="digital">{{ $t('products.digital') }}</option>
+            <CFormSelect v-model="form.product_type_id" @change="onProductTypeChange">
+              <option value="" disabled>Select type</option>
+              <option v-for="t in productTypes" :key="t.id" :value="t.id">
+                {{ t.name }} ({{ t.kind }})
+              </option>
             </CFormSelect>
+            <div class="small text-body-secondary mt-1">
+              <RouterLink to="/admin/product-types">Manage product types</RouterLink>
+            </div>
           </CCol>
           <CCol :sm="6" class="mb-3">
             <CFormLabel class="fw-semibold">Main Category</CFormLabel>
@@ -806,7 +855,7 @@ onMounted(() => {
             <CFormLabel class="fw-semibold">Type Sample</CFormLabel>
             <CFormInput v-model="form.type_sample" placeholder="e.g. sample type" />
           </CCol>
-          <CCol :sm="6" class="mb-3" v-if="form.product_type === 'physical'">
+          <CCol :sm="6" class="mb-3" v-if="selectedProductTypeKind === 'physical'">
             <CFormLabel class="fw-semibold">SKU *</CFormLabel>
             <CFormInput v-model="form.sku" placeholder="e.g. Sahl-TSHIRT-001" />
             <small class="text-body-secondary">Required for shipping integration (Stox)</small>
@@ -944,7 +993,7 @@ onMounted(() => {
         <CRow class="mb-3">
           <CCol :sm="6">
             <span class="text-body-secondary d-block small">{{ $t('admin_products.type') }}</span>
-            <CBadge :color="detailProduct.product_type === 'digital' ? 'info' : 'success'">{{ $t('products.' + detailProduct.product_type) }}</CBadge>
+            <CBadge :color="detailProduct.product_type === 'digital' ? 'info' : 'success'">{{ detailProduct.product_type_ref?.name || $t('products.' + detailProduct.product_type) }}</CBadge>
           </CCol>
           <CCol :sm="6">
             <span class="text-body-secondary d-block small">{{ $t('admin_products.status') }}</span>

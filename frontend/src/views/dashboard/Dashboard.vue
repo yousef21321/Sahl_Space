@@ -294,8 +294,8 @@ function addDummyPurchase() {
           <p class="hero-subtitle-pill mx-auto mb-4">
             {{
               locale === 'ar'
-                ? 'منصة متكاملة للمصانع وورش الليزر و CNC والمحلات والمصممين — ملفات قص جاهزة، ديكور خشبي فاخر، وتصميمات مخصصة حسب الطلب.'
-                : 'One unified platform for factories, Laser/CNC workshops, shops & designers — ready-to-cut vector files, crafted wood decor, and custom design requests.'
+                ? 'أثاث خشب وحديد مصنوع بعناية للمنازل والمكاتب — تصميمات عصرية، خامات قوية، وتشطيب يليق بمساحتك.'
+                : 'Wood and metal furniture crafted for homes and offices — modern designs, durable materials, and finishes that elevate your space.'
             }}
           </p>
           <div class="hero-actions d-flex justify-content-center gap-3 mb-4 flex-wrap">
@@ -306,17 +306,17 @@ function addDummyPurchase() {
             </RouterLink>
             <RouterLink to="/space-preview">
               <CButton color="success" size="lg" class="btn-hero-space">
-                <CIcon icon="cil-3d" class="me-2" />{{ locale === 'ar' ? 'جرّب منتجاتنا في مكانك' : 'Preview In Your Space' }}
+                <CIcon icon="cil-3d" class="me-2" />{{ locale === 'ar' ? 'عاين الأثاث في مساحتك' : 'Preview Furniture In Your Space' }}
               </CButton>
             </RouterLink>
             <RouterLink :to="{ path: '/pages/register', query: { role: 'industor', redirect: '/tickets/create' } }">
               <CButton color="outline-primary" size="lg" class="btn-hero-outline">
-                <CIcon icon="cil-industry" class="me-2" />{{ locale === 'ar' ? 'اطلب تصميم مخصص' : 'Request Custom Design' }}
+                <CIcon icon="cil-industry" class="me-2" />{{ locale === 'ar' ? 'اطلب أثاث مخصص' : 'Request Custom Furniture' }}
               </CButton>
             </RouterLink>
             <RouterLink :to="{ path: '/pages/register', query: { role: 'designer', redirect: '/designer/products/create' } }">
               <CButton color="outline-primary" size="lg" class="btn-hero-designer">
-                <CIcon icon="cil-color-border" class="me-2" />{{ locale === 'ar' ? 'بيع تصميماتك' : 'Sell Your Designs' }}
+                <CIcon icon="cil-color-border" class="me-2" />{{ locale === 'ar' ? 'اعرض منتجاتك' : 'Sell Your Products' }}
               </CButton>
             </RouterLink>
           </div>
@@ -326,17 +326,17 @@ function addDummyPurchase() {
       <!-- Store Trust Strip -->
       <div class="sahl-trust-strip mt-4">
         <div class="sahl-trust-item">
-          <div class="sahl-trust-icon"><CIcon icon="cil-3d" /></div>
+          <div class="sahl-trust-icon"><CIcon icon="cil-layers" /></div>
           <div>
-            <strong>{{ locale === 'ar' ? 'تصنيع CNC دقيق' : 'Precision CNC Craft' }}</strong>
-            <span>{{ locale === 'ar' ? 'خامات خشبية عالية الجودة' : 'Premium handcrafted materials' }}</span>
+            <strong>{{ locale === 'ar' ? 'خامات خشب وحديد مختارة' : 'Selected Wood & Metal' }}</strong>
+            <span>{{ locale === 'ar' ? 'جودة تصنيع تدوم لسنوات' : 'Built to last with quality materials' }}</span>
           </div>
         </div>
         <div class="sahl-trust-item">
           <div class="sahl-trust-icon"><CIcon icon="cil-truck" /></div>
           <div>
-            <strong>{{ locale === 'ar' ? 'شحن سريع ومؤمّن' : 'Fast Insured Shipping' }}</strong>
-            <span>{{ locale === 'ar' ? 'توصيل آمن لجميع المحافظات' : 'Safe delivery across Egypt' }}</span>
+            <strong>{{ locale === 'ar' ? 'توصيل آمن وسريع' : 'Safe & Fast Delivery' }}</strong>
+            <span>{{ locale === 'ar' ? 'شحن وتغليف يحمي الأثاث حتى بابك' : 'Protected shipping to your doorstep' }}</span>
           </div>
         </div>
         <div class="sahl-trust-item">
@@ -349,27 +349,27 @@ function addDummyPurchase() {
         <div class="sahl-trust-item">
           <div class="sahl-trust-icon"><CIcon icon="cil-speech" /></div>
           <div>
-            <strong>{{ locale === 'ar' ? 'دعم فني مباشر' : 'Direct Live Support' }}</strong>
-            <span>{{ locale === 'ar' ? 'تواصل سريع عبر واتساب' : 'Instant WhatsApp assistance' }}</span>
+            <strong>{{ locale === 'ar' ? 'دعم ومساعدة مباشرة' : 'Direct Support' }}</strong>
+            <span>{{ locale === 'ar' ? 'نساعدك في اختيار الأثاث المناسب' : 'Help choosing the right furniture' }}</span>
           </div>
         </div>
       </div>
 
       <!-- Categories Showcase -->
-      <!-- Choose Your Path (Factories / Workshops / Designers / Shops) -->
+      <!-- Furniture Collections -->
       <section class="sahl-pathways-section mt-5">
         <div class="text-center mb-4">
           <span class="sahl-section-eyebrow">
-            {{ locale === 'ar' ? 'مسارات المنصة المتخصصة' : 'TAILORED PATHWAYS' }}
+            {{ locale === 'ar' ? 'حلول أثاث لكل مساحة' : 'FURNITURE FOR EVERY SPACE' }}
           </span>
           <h2 class="sahl-section-heading mt-2 mb-2">
-            {{ locale === 'ar' ? 'اختر المسار المناسب لعملك' : 'Choose Your Path on Sahl Space' }}
+            {{ locale === 'ar' ? 'اختر ما يناسب مساحتك' : 'Find the Right Furniture for Your Space' }}
           </h2>
           <p class="text-body-secondary mx-auto mb-0" style="max-width: 660px;">
             {{
               locale === 'ar'
-                ? 'سواء كنت صاحب مصنع أو ورشة ليزر و CNC، أو مصمماً محترفاً، أو تبحث عن ديكور جاهز لمحلك أو منزلك — كل مسار مصمم ليختصر وقتك.'
-                : 'Whether you run a factory or Laser/CNC workshop, design vector artwork, or source finished decor for your shop or home — every path is built for speed and quality.'
+                ? 'سواء كنت تجهز منزلك، مكتبك، أو مشروعك — نوفر لك أثاث خشب وحديد عملي بتصميم عصري وجودة عالية.'
+                : 'Whether you are furnishing a home, office, or business project — we offer practical wood and metal furniture with modern design and solid quality.'
             }}
           </p>
         </div>
@@ -377,30 +377,27 @@ function addDummyPurchase() {
           <CCol md="4">
             <div class="sahl-path-card sahl-path-factory h-100">
               <div class="sahl-path-icon-wrap">
-                <CIcon icon="cil-industry" size="xl" />
+                <CIcon icon="cil-layers" size="xl" />
               </div>
-              <span class="sahl-path-badge">{{ locale === 'ar' ? 'للمصانع وورش الليزر و CNC' : 'Factories & CNC Workshops' }}</span>
+              <span class="sahl-path-badge">{{ locale === 'ar' ? 'أثاث منزلي' : 'Home Furniture' }}</span>
               <h4 class="sahl-path-title mt-2">
-                {{ locale === 'ar' ? 'ملفات قص جاهزة وتصميمات مخصصة' : 'Cut-Ready Files & Custom B2B Designs' }}
+                {{ locale === 'ar' ? 'خشب دافئ ولمسة عصرية لمنزلك' : 'Warm Wood with a Modern Touch' }}
               </h4>
               <p class="sahl-path-desc">
                 {{
                   locale === 'ar'
-                    ? 'اطلب تصميماً مخصصاً لماكينة الليزر أو الراوتر مع تسعير ومراجعة جودة فنية قبل التسليم، أو حمّل ملفات فيكتور جاهزة للتنفيذ الفوري.'
-                    : 'Request bespoke Laser/CNC designs with transparent pricing and QA verification, or download production-ready vector files immediately.'
+                    ? 'قطع أثاث خشبية عملية وأنيقة لغرف المعيشة، السفرة، وغرف النوم — مصممة لتمنح بيتك راحة وشخصية.'
+                    : 'Practical and elegant wooden pieces for living rooms, dining areas, and bedrooms — designed to bring comfort and character to your home.'
                 }}
               </p>
               <ul class="sahl-path-points">
-                <li>{{ locale === 'ar' ? 'ملفات DXF / SVG / AI / PDF بطبقات قص وحفر مفصولة' : 'DXF / SVG / AI / PDF with separated cut & engrave layers' }}</li>
-                <li>{{ locale === 'ar' ? 'ترخيص تجاري للاستخدام في ورشتك ومصنعك' : 'Commercial workshop & factory production license' }}</li>
-                <li>{{ locale === 'ar' ? 'تذاكر تصميم مخصصة بمواعيد تسليم مضمونة' : 'Custom design tickets with guaranteed deadlines' }}</li>
+                <li>{{ locale === 'ar' ? 'خشب طبيعي وMDF بتشطيبات متعددة' : 'Natural wood and MDF with multiple finishes' }}</li>
+                <li>{{ locale === 'ar' ? 'تصميمات عصرية تناسب المساحات المختلفة' : 'Modern designs for different spaces' }}</li>
+                <li>{{ locale === 'ar' ? 'تفاصيل عملية للاستخدام اليومي' : 'Practical details for everyday use' }}</li>
               </ul>
               <div class="sahl-path-actions mt-auto pt-3 d-flex flex-wrap gap-2">
-                <RouterLink :to="{ path: '/pages/register', query: { role: 'industor', redirect: '/tickets/create' } }" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
-                  {{ locale === 'ar' ? 'اطلب تصميم مخصص' : 'Request Custom Design' }}
-                </RouterLink>
-                <RouterLink :to="{ path: '/products', query: { product_type: 'digital' } }" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-                  {{ locale === 'ar' ? 'تصفح الملفات الرقمية' : 'Browse Digital Files' }}
+                <RouterLink to="/products" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
+                  {{ locale === 'ar' ? 'تسوق الأثاث المنزلي' : 'Shop Home Furniture' }}
                 </RouterLink>
               </div>
             </div>
@@ -409,27 +406,27 @@ function addDummyPurchase() {
           <CCol md="4">
             <div class="sahl-path-card sahl-path-designer h-100">
               <div class="sahl-path-icon-wrap">
-                <CIcon icon="cil-color-border" size="xl" />
+                <CIcon icon="cil-briefcase" size="xl" />
               </div>
-              <span class="sahl-path-badge">{{ locale === 'ar' ? 'للمصممين المبدعين' : 'For Creative Designers' }}</span>
+              <span class="sahl-path-badge">{{ locale === 'ar' ? 'أثاث مكتبي' : 'Office Furniture' }}</span>
               <h4 class="sahl-path-title mt-2">
-                {{ locale === 'ar' ? 'بع تصميماتك ونفّذ طلبات المصانع' : 'Sell Designs & Fulfill Custom Orders' }}
+                {{ locale === 'ar' ? 'مكاتب ومساحات عمل عملية' : 'Practical Desks & Workspaces' }}
               </h4>
               <p class="sahl-path-desc">
                 {{
                   locale === 'ar'
-                    ? 'ارفع ملفاتك الرقمية مرة واحدة واحصل على أرباح متكررة مع كل عملية شراء، أو اقبل تذاكر التصميم المخصصة للمصانع والورش.'
-                    : 'Upload your vector & CNC designs once to earn recurring revenue on every download, or claim custom design tickets from verified workshops.'
+                    ? 'أثاث مكتبي يجمع بين المتانة والشكل الاحترافي — مكاتب، وحدات تخزين، ومحطات عمل تناسب الشركات والمكاتب المنزلية.'
+                    : 'Office furniture that combines durability and a professional look — desks, storage units, and workstations for companies and home offices.'
                 }}
               </p>
               <ul class="sahl-path-points">
-                <li>{{ locale === 'ar' ? 'نشر مباشر بعد مراجعة الجودة الفنية' : 'Fast publishing after technical QA review' }}</li>
-                <li>{{ locale === 'ar' ? 'لوحة متابعة الأرباح والمبيعات والتذاكر' : 'Dedicated earnings, sales & ticket dashboard' }}</li>
-                <li>{{ locale === 'ar' ? 'حماية ملفاتك وعدم إتاحتها إلا بعد الدفع' : 'Protected files unlocked only after confirmed payment' }}</li>
+                <li>{{ locale === 'ar' ? 'حلول مناسبة للمكاتب والشركات' : 'Solutions for offices and businesses' }}</li>
+                <li>{{ locale === 'ar' ? 'تصميمات عملية تزيد الإنتاجية' : 'Functional designs that boost productivity' }}</li>
+                <li>{{ locale === 'ar' ? 'خامات قوية تتحمل الاستخدام المكثف' : 'Strong materials for heavy daily use' }}</li>
               </ul>
               <div class="sahl-path-actions mt-auto pt-3 d-flex flex-wrap gap-2">
-                <RouterLink :to="{ path: '/pages/register', query: { role: 'designer', redirect: '/designer/products/create' } }" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
-                  {{ locale === 'ar' ? 'ابدأ البيع كمصمم' : 'Start Selling as Designer' }}
+                <RouterLink to="/products" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
+                  {{ locale === 'ar' ? 'تسوق الأثاث المكتبي' : 'Shop Office Furniture' }}
                 </RouterLink>
               </div>
             </div>
@@ -438,27 +435,27 @@ function addDummyPurchase() {
           <CCol md="4">
             <div class="sahl-path-card sahl-path-shop h-100">
               <div class="sahl-path-icon-wrap">
-                <CIcon icon="cil-3d" size="xl" />
+                <CIcon icon="cil-industry" size="xl" />
               </div>
-              <span class="sahl-path-badge">{{ locale === 'ar' ? 'للمحلات والديكور الجاهز' : 'Shops & Finished Decor' }}</span>
+              <span class="sahl-path-badge">{{ locale === 'ar' ? 'خشب وحديد' : 'Wood & Metal' }}</span>
               <h4 class="sahl-path-title mt-2">
-                {{ locale === 'ar' ? 'منتجات خشبية وأكريليك جاهزة للشحن' : 'Ready-to-Ship Wood & Acrylic Decor' }}
+                {{ locale === 'ar' ? 'قطع مميزة بدمج الخشب والحديد' : 'Distinctive Wood & Iron Pieces' }}
               </h4>
               <p class="sahl-path-desc">
                 {{
                   locale === 'ar'
-                    ? 'اقتنِ لوحات وديكورات منفذة بدقة CNC والليزر بتشطيب فاخر جاهز للعرض في محلك أو منزلك مع شحن سريع ومؤمّن لكل المحافظات.'
-                    : 'Shop precision CNC & laser-cut wooden and acrylic wall art crafted with gallery-grade finishes and insured nationwide delivery.'
+                    ? 'تصميمات تجمع بين جمال الخشب وقوة الحديد — مثالية للديكور الصناعي العصري، والمساحات التي تحتاج شخصية واضحة.'
+                    : 'Designs that combine the warmth of wood with the strength of iron — perfect for modern industrial style and spaces that need a bold character.'
                 }}
               </p>
               <ul class="sahl-path-points">
-                <li>{{ locale === 'ar' ? 'خامات خشب طبيعي و MDF وأكريليك عالية الجودة' : 'Premium wood, MDF & acrylic craftsmanship' }}</li>
-                <li>{{ locale === 'ar' ? 'مقاسات متعددة وخيارات تشطيب متنوعة' : 'Multiple sizes & curated finish options' }}</li>
-                <li>{{ locale === 'ar' ? 'دفع آمن وتغليف محكم ضد الكسر' : 'Secure checkout & impact-safe packaging' }}</li>
+                <li>{{ locale === 'ar' ? 'هياكل حديد متينة مع أسطح خشبية' : 'Sturdy iron frames with wooden tops' }}</li>
+                <li>{{ locale === 'ar' ? 'مناسب للمنازل والكافيهات والمكاتب' : 'Great for homes, cafes, and offices' }}</li>
+                <li>{{ locale === 'ar' ? 'تصنيع حسب المقاس والطلب' : 'Made to order in custom sizes' }}</li>
               </ul>
               <div class="sahl-path-actions mt-auto pt-3 d-flex flex-wrap gap-2">
-                <RouterLink :to="{ path: '/products', query: { product_type: 'physical' } }" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
-                  {{ locale === 'ar' ? 'تسوق الديكور الجاهز' : 'Shop Physical Decor' }}
+                <RouterLink :to="{ path: '/pages/register', query: { role: 'industor', redirect: '/tickets/create' } }" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
+                  {{ locale === 'ar' ? 'اطلب قطعة مخصصة' : 'Request Custom Piece' }}
                 </RouterLink>
               </div>
             </div>
@@ -573,50 +570,50 @@ function addDummyPurchase() {
           </CCol>
         </CRow>
       </div>
-      <!-- How Sahl Space Works -->
+      <!-- How it works -->
       <section class="sahl-how-section mt-5 mb-4">
         <div class="text-center mb-4">
           <span class="sahl-section-eyebrow">
-            {{ locale === 'ar' ? 'خطوات واضحة وسريعة' : 'SIMPLE & TRANSPARENT' }}
+            {{ locale === 'ar' ? 'خطوات بسيطة وواضحة' : 'SIMPLE & CLEAR' }}
           </span>
           <h2 class="sahl-section-heading mt-2 mb-0">
-            {{ locale === 'ar' ? 'كيف تعمل منصة Sahl Space؟' : 'How Sahl Space Works' }}
+            {{ locale === 'ar' ? 'كيف تطلب أثاثك من Sahl Space؟' : 'How to Order Your Furniture' }}
           </h2>
         </div>
         <CRow class="g-3">
           <CCol sm="6" lg="3">
             <div class="sahl-how-step h-100">
               <div class="sahl-how-num">01</div>
-              <h5 class="fw-bold mb-2">{{ locale === 'ar' ? 'اختر منتجاً أو اطلب تصميماً' : 'Pick a File or Request Custom' }}</h5>
+              <h5 class="fw-bold mb-2">{{ locale === 'ar' ? 'اختر القطعة المناسبة' : 'Choose Your Piece' }}</h5>
               <p class="small text-body-secondary mb-0">
-                {{ locale === 'ar' ? 'تصفح الملفات الرقمية الجاهزة والديكورات، أو أنشئ تذكرة تصميم مخصص لورشتك.' : 'Browse ready digital files & decor, or submit a custom design ticket for your workshop.' }}
+                {{ locale === 'ar' ? 'تصفح أثاث المنزل والمكتب والقطع المصنوعة من الخشب والحديد، أو اطلب قطعة مخصصة حسب مقاسك.' : 'Browse home and office furniture made from wood and metal, or request a custom piece to your size.' }}
               </p>
             </div>
           </CCol>
           <CCol sm="6" lg="3">
             <div class="sahl-how-step h-100">
               <div class="sahl-how-num">02</div>
-              <h5 class="fw-bold mb-2">{{ locale === 'ar' ? 'تحقق من المواصفات والماكينة' : 'Verify Specs & Compatibility' }}</h5>
+              <h5 class="fw-bold mb-2">{{ locale === 'ar' ? 'راجع الخامة والمقاس' : 'Review Material & Size' }}</h5>
               <p class="small text-body-secondary mb-0">
-                {{ locale === 'ar' ? 'راجع صيغة الملف (DXF/SVG/AI/PDF)، المقاس، الخامة، ونوع الترخيص بكل شفافية.' : 'Review file format (DXF/SVG/AI/PDF), dimensions, material, and license before paying.' }}
+                {{ locale === 'ar' ? 'اطلع على تفاصيل الخشب أو الحديد، المقاسات، والتشطيب لتختار ما يناسب مساحتك واحتياجك.' : 'Check wood or metal details, dimensions, and finish to pick what fits your space and needs.' }}
               </p>
             </div>
           </CCol>
           <CCol sm="6" lg="3">
             <div class="sahl-how-step h-100">
               <div class="sahl-how-num">03</div>
-              <h5 class="fw-bold mb-2">{{ locale === 'ar' ? 'مراجعة جودة فنية دقيقة' : 'Technical QA Verification' }}</h5>
+              <h5 class="fw-bold mb-2">{{ locale === 'ar' ? 'أكّد الطلب والدفع' : 'Confirm & Pay Securely' }}</h5>
               <p class="small text-body-secondary mb-0">
-                {{ locale === 'ar' ? 'كل تصميم رقمي أو مخصص يمر بفحص فني لضمان مسارات قص نظيفة خالية من الأخطاء.' : 'Every digital or custom design passes QA inspection for clean, error-free cutting paths.' }}
+                {{ locale === 'ar' ? 'أضف القطعة للسلة وأكمل الطلب بوسيلة دفع آمنة مع متابعة واضحة لحالة طلبك.' : 'Add the piece to your cart and checkout securely with clear order tracking.' }}
               </p>
             </div>
           </CCol>
           <CCol sm="6" lg="3">
             <div class="sahl-how-step h-100">
               <div class="sahl-how-num">04</div>
-              <h5 class="fw-bold mb-2">{{ locale === 'ar' ? 'تحميل فوري أو شحن مؤمّن' : 'Instant Download or Delivery' }}</h5>
+              <h5 class="fw-bold mb-2">{{ locale === 'ar' ? 'استلم أثاثك بأمان' : 'Receive Your Furniture' }}</h5>
               <p class="small text-body-secondary mb-0">
-                {{ locale === 'ar' ? 'حمّل ملفاتك فور الدفع من صفحة طلباتي، أو استلم منتجك الفيزيائي حتى بابك.' : 'Download digital files immediately from My Orders, or receive physical decor at your door.' }}
+                {{ locale === 'ar' ? 'نجهّز طلبك بتغليف آمن ونوصله حتى بابك، جاهز للاستخدام في منزلك أو مكتبك.' : 'We pack your order safely and deliver it to your door, ready for your home or office.' }}
               </p>
             </div>
           </CCol>

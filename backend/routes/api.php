@@ -19,6 +19,7 @@ use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\PayMobController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SpacePreviewController;
+use App\Http\Controllers\ProductTypeController;
 use App\Http\Controllers\ProductVariantController;
 use App\Http\Controllers\RoleChangeRequestController;
 use App\Http\Controllers\ReviewController;
@@ -50,6 +51,9 @@ Route::get('/materials/{slug}/manufacturing-methods', [MaterialController::class
 // Main Categories (public)
 Route::get('/main-categories', [MainCategoryController::class, 'index']);
 Route::get('/main-categories/{slug}', [MainCategoryController::class, 'show']);
+
+// Product Types (public)
+Route::get('/product-types', [ProductTypeController::class, 'index']);
 
 Route::post('/coupons/verify', [CouponController::class, 'verify']);
 
@@ -145,6 +149,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/main-categories', [MainCategoryController::class, 'store']);
         Route::put('/main-categories/{id}', [MainCategoryController::class, 'update']);
         Route::delete('/main-categories/{id}', [MainCategoryController::class, 'destroy']);
+
+        // Product Types (admin)
+        Route::post('/product-types', [ProductTypeController::class, 'store']);
+        Route::put('/product-types/{id}', [ProductTypeController::class, 'update']);
+        Route::delete('/product-types/{id}', [ProductTypeController::class, 'destroy']);
 
         // Shipping Rates (admin)
         Route::get('/shipping-rates', [ShippingRateController::class, 'index']);

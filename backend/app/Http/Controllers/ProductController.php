@@ -6,6 +6,7 @@ use App\Jobs\SyncStoxProductJob;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\MainCategory;
+use App\Models\ProductType;
 use App\Services\ImageOptimizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -14,10 +15,14 @@ class ProductController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Product::with(['images', 'inventory', 'reviews', 'variants.images', 'mainCategory', 'digitalFiles']);
+        $query = Product::with(['images', 'inventory', 'reviews', 'variants.images', 'mainCategory', 'digitalFiles', 'productTypeRef']);
 
         if ($request->main_category_id) {
             $query->where('main_category_id', $request->main_category_id);
+        }
+
+        if ($request->product_type_id) {
+            $query->where('product_type_id', $request->product_type_id);
         }
 
         if ($request->product_type) {
@@ -210,7 +215,7 @@ class ProductController extends Controller
     {
         $product = Product::with([
             'images', 'inventory', 'digitalFiles', 'licenseAgreements',
-            'reviews.user', 'analytics', 'variants.images', 'mainCategory',
+            'reviews.user', 'analytics', 'variants.images', 'mainCategory', 'productTypeRef',
         ])->where('slug', $slug)->firstOrFail();
 
         return response()->json($product);
@@ -222,7 +227,8 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:products',
             'description' => 'nullable|string',
-            'product_type' => 'required|in:physical,digital',
+            'product_type' => 'nullable|string|max:100',
+            'product_type_id' => 'nullable|exists:product_types,id',
             'main_category_id' => 'nullable|exists:main_categories,id',
             'price_egp' => 'nullable|numeric|min:0',
             'price_usd' => 'nullable|numeric|min:0',
@@ -249,6 +255,24 @@ class ProductController extends Controller
         if (isset($validated['digital_specs']) && is_string($validated['digital_specs'])) {
             $decoded = json_decode($validated['digital_specs'], true);
             $validated['digital_specs'] = is_array($decoded) ? $decoded : null;
+        }
+
+        // Resolve product type: prefer product_type_id, keep product_type as kind for backward compat
+        if (!empty($validated['product_type_id'])) {
+            $pt = ProductType::find($validated['product_type_id']);
+            if ($pt) {
+                $validated['product_type'] = $pt->kind;
+            }
+        }
+        if (empty($validated['product_type'])) {
+            $validated['product_type'] = 'physical';
+        }
+        if (!in_array($validated['product_type'], ['physical', 'digital'])) {
+            $matched = ProductType::where('slug', $validated['product_type'])->first();
+            $validated['product_type'] = $matched ? $matched->kind : 'physical';
+            if ($matched && empty($validated['product_type_id'])) {
+                $validated['product_type_id'] = $matched->id;
+            }
         }
 
         $product = Product::create($validated);
@@ -288,7 +312,8 @@ class ProductController extends Controller
             'name' => 'sometimes|string|max:255',
             'slug' => 'sometimes|string|max:255|unique:products,slug,'.$id,
             'description' => 'nullable|string',
-            'product_type' => 'sometimes|in:physical,digital',
+            'product_type' => 'nullable|string|max:100',
+            'product_type_id' => 'nullable|exists:product_types,id',
             'main_category_id' => 'nullable|exists:main_categories,id',
             'price_egp' => 'nullable|numeric|min:0',
             'price_usd' => 'nullable|numeric|min:0',
@@ -312,6 +337,24 @@ class ProductController extends Controller
         if (isset($validated['digital_specs']) && is_string($validated['digital_specs'])) {
             $decoded = json_decode($validated['digital_specs'], true);
             $validated['digital_specs'] = is_array($decoded) ? $decoded : null;
+        }
+
+        if (array_key_exists('product_type_id', $validated)) {
+            if (!empty($validated['product_type_id'])) {
+                $pt = ProductType::find($validated['product_type_id']);
+                if ($pt) {
+                    $validated['product_type'] = $pt->kind;
+                }
+            } else {
+                $validated['product_type_id'] = null;
+            }
+        }
+        if (!empty($validated['product_type']) && !in_array($validated['product_type'], ['physical', 'digital'])) {
+            $matched = ProductType::where('slug', $validated['product_type'])->first();
+            $validated['product_type'] = $matched ? $matched->kind : 'physical';
+            if ($matched && empty($validated['product_type_id'])) {
+                $validated['product_type_id'] = $matched->id;
+            }
         }
 
         $product->update($validated);

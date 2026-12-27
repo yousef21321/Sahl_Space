@@ -65,6 +65,14 @@ export default [
   },
   {
     component: 'CNavItem',
+    name: 'Product Types',
+    to: '/admin/product-types',
+    icon: 'cil-layers',
+    translationKey: 'nav.manage_product_types',
+    roles: ['admin'],
+  },
+  {
+    component: 'CNavItem',
     name: 'Manage Materials',
     to: '/admin/materials',
     icon: 'cil-color-palette',

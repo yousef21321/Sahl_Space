@@ -3,13 +3,11 @@ import { computed, ref, onMounted } from 'vue'
 import { useRouter, useRoute, RouterLink } from 'vue-router'
 import { useThemeStore } from '@/stores/theme.js'
 import { useAuthStore } from '@/stores/auth'
-import logoLight from '@/assets/images/logo-small.webp'
-import logoDark from '@/assets/images/logodark-small.webp'
 
 const authStore = useAuthStore()
 const themeStore = useThemeStore()
 const colorMode = computed(() => themeStore.theme)
-const logoSrc = computed(() => colorMode.value === 'dark' ? logoDark : logoLight)
+const logoSrc = '/logo.png'
 const router = useRouter()
 const route = useRoute()
 
@@ -90,7 +88,7 @@ async function handleLogin() {
               <CCol md="5" class="auth-brand-panel d-none d-md-flex flex-column align-items-center justify-content-center">
                 <div class="auth-brand-content">
                   <RouterLink to="/">
-                    <img :src="logoSrc" alt="Sahl Space" class="auth-logo mb-3" width="97" height="48" />
+                    <img :src="logoSrc" alt="Sahl Space" class="auth-logo mb-3" />
                   </RouterLink>
                   <h3 class="auth-brand-title">Sahl Space</h3>
                   <p class="auth-brand-desc">{{ $t('register.platform_desc') }}</p>
@@ -105,7 +103,7 @@ async function handleLogin() {
                 <CCardBody class="auth-form-body p-4 p-lg-5">
                   <div class="text-center d-md-none mb-4">
                     <RouterLink to="/">
-                      <img :src="logoSrc" alt="Sahl Space" class="auth-logo-sm mb-2" width="73" height="36" />
+                      <img :src="logoSrc" alt="Sahl Space" class="auth-logo-sm mb-2" />
                     </RouterLink>
                   </div>
                   <div class="auth-form-header">
@@ -251,7 +249,7 @@ async function handleLogin() {
 }
 
 .auth-logo {
-  height: 48px;
+  height: 64px;
   width: auto;
   filter: drop-shadow(0 2px 8px rgba(232, 137, 0, 0.15));
 }
@@ -310,7 +308,7 @@ async function handleLogin() {
 }
 
 .auth-logo-sm {
-  height: 36px;
+  height: 48px;
   width: auto;
 }
 

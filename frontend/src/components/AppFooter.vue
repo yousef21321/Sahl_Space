@@ -1,11 +1,9 @@
 <script setup>
 import { computed } from 'vue'
 import { useThemeStore } from '@/stores/theme.js'
-import logoLight from '@/assets/images/logo-sahl.jpeg'
-import logoDark from '@/assets/images/logo-sahl.jpeg'
 
 const themeStore = useThemeStore()
-const logoSrc = computed(() => (themeStore.theme === 'dark' ? logoDark : logoLight))
+const logoSrc = '/logo.png'
 const year = new Date().getFullYear()
 </script>
 
@@ -15,7 +13,7 @@ const year = new Date().getFullYear()
     <div class="sahl-footer-bar">
       <div class="sahl-footer-brand">
         <RouterLink to="/" class="sahl-footer-logo-link" aria-label="Sahl Space">
-          <img :src="logoSrc" alt="Sahl Space" class="sahl-footer-logo" width="54" height="30" loading="lazy" />
+          <img :src="logoSrc" alt="Sahl Space" class="sahl-footer-logo" loading="lazy" />
         </RouterLink>
         <span class="sahl-footer-copy">
           <strong class="sahl-footer-brand-name">Sahl Space</strong> &copy; {{ year }} {{ $t('footer.all_rights') }}
@@ -92,10 +90,10 @@ const year = new Date().getFullYear()
 }
 
 .sahl-footer-logo {
-  height: 28px;
+  height: 40px;
   width: auto;
   object-fit: contain;
-  border-radius: 50%;
+  border-radius: 8px;
 }
 
 .sahl-footer-copy {

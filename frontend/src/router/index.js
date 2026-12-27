@@ -47,6 +47,12 @@ const routes = [
         meta: { requiresAuth: true },
       },
       {
+        path: '/admin/product-types',
+        name: 'AdminProductTypes',
+        component: () => import('@/views/ecommerce/AdminProductTypes.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
         path: '/admin/materials',
         name: 'AdminMaterials',
         component: () => import('@/views/ecommerce/AdminMaterials.vue'),

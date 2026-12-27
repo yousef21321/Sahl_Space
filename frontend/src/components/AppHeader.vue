@@ -1,8 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import logoLight from '@/assets/images/logo-sahl.jpeg'
-import logoDark from '@/assets/images/logo-sahl.jpeg'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import AppBreadcrumb from '@/components/AppBreadcrumb.vue'
@@ -30,7 +28,7 @@ const headerClassNames = ref('mb-4 p-0')
 const navMenuOpen = ref(false)
 const themeStore = useThemeStore()
 const colorMode = computed(() => themeStore.theme)
-const logoSrc = computed(() => colorMode.value === 'dark' ? logoDark : logoLight)
+const logoSrc = '/logo.png'
 const { locale } = useI18n()
 const toggleLocale = () => {
   locale.value = locale.value === 'ar' ? 'en' : 'ar'
@@ -263,7 +261,7 @@ onUnmounted(() => {
       </div>
       <div class="header-brand d-flex align-items-center">
         <RouterLink to="/" class="header-logo-link" aria-label="Sahl Space Home">
-          <img :src="logoSrc" alt="Sahl Space" class="header-logo" width="85" height="47" />
+          <img :src="logoSrc" alt="Sahl Space" class="header-logo" />
         </RouterLink>
       </div>
       <div
