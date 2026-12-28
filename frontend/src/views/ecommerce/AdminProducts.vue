@@ -4,7 +4,7 @@ import api from '@/api'
 import { useToastStore } from '@/stores/toast'
 import { useAuthStore } from '@/stores/auth'
 import { formatProductPrice } from '@/utils/price'
-import { thumbImageUrl } from '@/utils/image'
+import { thumbImageUrl, imageUrl } from '@/utils/image'
 
 const toast = useToastStore()
 const authStore = useAuthStore()
@@ -483,7 +483,7 @@ async function moveImage(productId, index, direction) {
 
 const productImage = (product) => {
   const img = product.images?.[0]
-  if (img && img.image_url) return `/storage/${img.image_url}`
+  if (img && img.image_url) return imageUrl(img.image_url)
   return null
 }
 

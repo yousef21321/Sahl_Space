@@ -6,7 +6,7 @@ import { useCartStore } from '@/stores/cart'
 import { useAuthStore } from '@/stores/auth'
 import { useToastStore } from '@/stores/toast'
 import { formatProductPrice } from '@/utils/price'
-import { imageSrcSet, thumbImageUrl } from '@/utils/image'
+import { imageSrcSet, thumbImageUrl, imageUrl } from '@/utils/image'
 import { flyToCart } from '@/utils/flyToCart'
 import fbPixel from '@/utils/fbPixel'
 import StarRating from '@/components/StarRating.vue'
@@ -135,7 +135,7 @@ function productFakePriceLabel(product) {
 
 const productImage = (product) => {
   const img = product.images?.[0]
-  if (img && img.image_url) return `/storage/${img.image_url}`
+  if (img && img.image_url) return imageUrl(img.image_url)
   return null
 }
 
@@ -152,7 +152,7 @@ async function addToCart(product, event) {
   addingId.value = product.id
   try {
     await cart.addItem(product.id, 1)
-    flyToCart({ from: event?.currentTarget || null, imageSrc: product.images?.[0]?.image_url ? `/storage/${product.images[0].image_url}` : null })
+    flyToCart({ from: event?.currentTarget || null, imageSrc: product.images?.[0]?.image_url ? imageUrl(product.images[0].image_url) : null })
     toast.success(`"${product.name}" added to cart.`)
   } catch (e) {
     toast.error(e.response?.data?.message || 'Failed to add to cart.')
@@ -204,7 +204,7 @@ watch(() => route.params.slug, (newSlug) => {
       <div class="category-hero mb-4">
         <div class="category-hero-inner">
           <div v-if="category.image_url" class="category-hero-bg">
-            <img :src="`/storage/${category.image_url}`" :alt="category.name" class="category-hero-img" />
+            <img :src="imageUrl(category.image_url)" :alt="category.name" class="category-hero-img" />
             <div class="category-hero-overlay"></div>
           </div>
           <div class="category-hero-content">

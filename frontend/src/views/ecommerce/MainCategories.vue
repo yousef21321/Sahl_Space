@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '@/api'
 import { useToastStore } from '@/stores/toast'
+import { imageUrl } from '@/utils/image'
 
 const router = useRouter()
 const toast = useToastStore()
@@ -57,7 +58,7 @@ onMounted(fetchCategories)
           <div class="category-img-wrapper">
             <img
               v-if="cat.image_url"
-              :src="`/storage/${cat.image_url}`"
+              :src="imageUrl(cat.image_url)"
               :alt="cat.name"
               class="category-img"
               loading="lazy"

@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useI18n } from 'vue-i18n'
+import { imageUrl } from '@/utils/image'
 
 const { t } = useI18n()
 const authStore = useAuthStore()
@@ -36,9 +37,7 @@ function removeAvatar() {
 const currentAvatar = computed(() => {
   if (avatarPreview.value) return avatarPreview.value
   if (authStore.user?.avatar) {
-    return authStore.user.avatar.startsWith('http')
-      ? authStore.user.avatar
-      : `/storage/${authStore.user.avatar}`
+    return imageUrl(authStore.user.avatar)
   }
   return null
 })

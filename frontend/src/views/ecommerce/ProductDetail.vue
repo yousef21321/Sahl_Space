@@ -7,7 +7,7 @@ import { useCartStore } from '@/stores/cart'
 import { useAuthStore } from '@/stores/auth'
 import { useToastStore } from '@/stores/toast'
 import { formatProductPrice } from '@/utils/price'
-import { imageSrcSet, thumbImageUrl } from '@/utils/image'
+import { imageSrcSet, thumbImageUrl, imageUrl } from '@/utils/image'
 import { flyToCart } from '@/utils/flyToCart'
 import fbPixel from '@/utils/fbPixel'
 import StarRating from '@/components/StarRating.vue'
@@ -161,7 +161,7 @@ const currentImages = computed(() => {
 
 const currentImage = computed(() => {
   if (currentImages.value[selectedImage.value]) {
-    return `/storage/${currentImages.value[selectedImage.value].image_url}`
+    return imageUrl(currentImages.value[selectedImage.value].image_url)
   }
   return null
 })

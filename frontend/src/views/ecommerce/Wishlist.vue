@@ -6,7 +6,7 @@ import { useCartStore } from '@/stores/cart'
 import { useAuthStore } from '@/stores/auth'
 import { useToastStore } from '@/stores/toast'
 import { formatProductPrice } from '@/utils/price'
-import { imageSrcSet, thumbImageUrl } from '@/utils/image'
+import { imageSrcSet, thumbImageUrl, imageUrl } from '@/utils/image'
 
 const router = useRouter()
 const cart = useCartStore()
@@ -59,7 +59,7 @@ const formatPrice = formatProductPrice
 
 const productImage = (product) => {
   const img = product?.images?.[0]
-  if (img && img.image_url) return `/storage/${img.image_url}`
+  if (img && img.image_url) return imageUrl(img.image_url)
   return null
 }
 

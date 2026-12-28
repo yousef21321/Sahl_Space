@@ -474,7 +474,7 @@ function addDummyPurchase() {
           <CCol v-for="cat in mainCategories" :key="cat.id" xs="6" md="4" lg="2">
             <RouterLink :to="`/main-categories/${cat.slug}`" class="sahl-cat-tile text-decoration-none">
               <div class="sahl-cat-tile-img">
-                <img v-if="cat.image_url" :src="cat.image_url.startsWith('http') ? cat.image_url : `/storage/${cat.image_url}`" :alt="cat.name" loading="lazy" />
+                <img v-if="cat.image_url" :src="imageUrl(cat.image_url)" :alt="cat.name" loading="lazy" />
                 <div v-else class="sahl-cat-tile-placeholder"><CIcon icon="cil-applications" size="xl" /></div>
               </div>
               <div class="sahl-cat-tile-name">{{ cat.name }}</div>

@@ -2,7 +2,7 @@
 import { ref, onMounted, computed } from 'vue'
 import api from '@/api'
 import { useToastStore } from '@/stores/toast'
-import { thumbImageUrl } from '@/utils/image'
+import { thumbImageUrl, imageUrl } from '@/utils/image'
 
 const toast = useToastStore()
 const categories = ref([])
@@ -155,7 +155,7 @@ onMounted(fetchCategories)
         <CTableBody>
           <CTableRow v-for="cat in categories" :key="cat.id">
             <CTableDataCell>
-              <img v-if="cat.image_url" :src="`/storage/${cat.image_url}`" class="rounded" style="width: 40px; height: 40px; object-fit: cover;" />
+              <img v-if="cat.image_url" :src="imageUrl(cat.image_url)" class="rounded" style="width: 40px; height: 40px; object-fit: cover;" />
               <CIcon v-else icon="cil-image" class="text-body-secondary" />
             </CTableDataCell>
             <CTableDataCell class="fw-semibold">{{ cat.name }}</CTableDataCell>

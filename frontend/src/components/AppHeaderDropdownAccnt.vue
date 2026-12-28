@@ -2,15 +2,14 @@
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { computed } from 'vue'
+import { imageUrl } from '@/utils/image'
 
 const authStore = useAuthStore()
 const router = useRouter()
 
 const avatarUrl = computed(() => {
   if (!authStore.user?.avatar) return null
-  return authStore.user.avatar.startsWith('http')
-    ? authStore.user.avatar
-    : `/storage/${authStore.user.avatar}`
+  return imageUrl(authStore.user.avatar)
 })
 
 async function handleLogout() {

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import api from '@/api'
-import { thumbImageUrl } from '@/utils/image'
+import { thumbImageUrl, imageUrl } from '@/utils/image'
 
 const products = ref([])
 const tickets = ref([])
@@ -241,7 +241,7 @@ onMounted(fetchProducts)
                     >
                       <img
                         v-if="isImage(att.mime_type)"
-                        :src="'/storage/' + att.file_path"
+                        :src="imageUrl(att.file_path)"
                         class="w-100 h-100"
                         style="object-fit: cover;"
                         loading="lazy"
@@ -340,7 +340,7 @@ onMounted(fetchProducts)
                       v-for="(img, i) in (expandedImages === p.id ? p.images : p.images.slice(0, 2))"
                       :key="img.id"
                       style="width: 100px; height: 100px; flex-shrink: 0; cursor: pointer;"
-                      @click="window.open('/storage/' + img.image_url, '_blank')"
+                      @click="window.open(imageUrl(img.image_url), '_blank')"
                     >
                       <img :src="thumbImageUrl(img)" class="rounded border w-100 h-100" style="object-fit: cover;" loading="lazy" width="100" height="100" />
                     </div>
