@@ -1,12 +1,6 @@
 <?php
 /**
  * Serves Open Graph meta for crawlers on product/category pages, otherwise serves the SPA.
- * Deploy this file alongside dist/index.html on sahl-space.com public_html.
- *
- * Why: the frontend is a Vue SPA (static index.html). Social crawlers (WhatsApp/Facebook/etc.)
- * do not execute JS, so they only see the default OG tags. This script detects crawler requests
- * for product/category URLs, fetches the real data from the backend API, and returns minimal
- * HTML with the correct og:title/og:description/og:image. Normal users get index.html (SPA).
  */
 
 $BACKEND = 'https://sahl-space-backend.first-link-logistics.com';
@@ -21,58 +15,21 @@ $isBot = (bool) preg_match(
 );
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$debug = isset($_GET['debug_og']) && $_GET['debug_og'] === '1';
-$debugInfo = ['path' => $path, 'ua' => $ua, 'isBot' => $isBot];
 
 function fetch_json(string $url): ?array
 {
-    $raw = false;
-
-    if (function_exists('curl_init')) {
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_TIMEOUT => 4,
-            CURLOPT_CONNECTTIMEOUT => 3,
-            CURLOPT_HTTPHEADER => ['Accept: application/json', 'User-Agent: SahlSpace-OG/1.0'],
-            CURLOPT_SSL_VERIFYPEER => true,
-        ]);
-        $raw = curl_exec($ch);
-        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        if ($raw === false || $status < 200 || $status >= 300) {
-            // Retry once without strict SSL verification (some cPanel servers miss CA bundle).
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-            $raw = curl_exec($ch);
-            $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        }
-        curl_close($ch);
-        if ($raw === false || $status < 200 || $status >= 300) {
-            $raw = false;
-        }
-    }
-
-    if ($raw === false) {
-        $ctx = stream_context_create([
-            'http' => [
-                'timeout' => 4,
-                'ignore_errors' => true,
-                'header' => "Accept: application/json\r\nUser-Agent: SahlSpace-OG/1.0\r\n",
-            ],
-            'ssl' => [
-                'verify_peer' => false,
-                'verify_peer_name' => false,
-            ],
-        ]);
-        $raw = @file_get_contents($url, false, $ctx);
-    }
-
-    if (($raw === false || $raw === '') && function_exists('shell_exec')) {
-        $cmd = 'curl -sL --max-time 5 -H ' . escapeshellarg('Accept: application/json') . ' -H ' . escapeshellarg('User-Agent: SahlSpace-OG/1.0') . ' ' . escapeshellarg($url);
-        $raw = @shell_exec($cmd);
-    }
-
+    $ctx = stream_context_create([
+        'http' => [
+            'timeout' => 5,
+            'ignore_errors' => true,
+            'header' => "Accept: application/json\r\nUser-Agent: SahlSpace-OG/1.0\r\n",
+        ],
+        'ssl' => [
+            'verify_peer' => false,
+            'verify_peer_name' => false,
+        ],
+    ]);
+    $raw = @file_get_contents($url, false, $ctx);
     if ($raw === false || $raw === '') {
         return null;
     }
@@ -92,10 +49,8 @@ function clean_desc(?string $text, string $fallback): string
         if (mb_strlen($clean) > 200) {
             $clean = mb_substr($clean, 0, 197) . '...';
         }
-    } else {
-        if (strlen($clean) > 200) {
-            $clean = substr($clean, 0, 197) . '...';
-        }
+    } elseif (strlen($clean) > 200) {
+        $clean = substr($clean, 0, 197) . '...';
     }
     return $clean ?: $fallback;
 }
@@ -116,15 +71,10 @@ function image_abs(?string $url, string $backend, string $default): string
 }
 
 $og = null;
-$debugInfo['matched'] = null;
-$debugInfo['api'] = null;
 
 if (preg_match('#^/products/([^/?#]+)#', $path, $m)) {
     $slug = rawurlencode($m[1]);
-    $debugInfo['matched'] = 'product';
-    $debugInfo['slug'] = $m[1];
     $product = fetch_json($BACKEND . '/api/products/' . $slug);
-    $debugInfo['api'] = is_array($product) ? ['ok' => true, 'name' => $product['name'] ?? null, 'has_images' => !empty($product['images'])] : ['ok' => false];
     if ($product && !empty($product['name'])) {
         $name = (string) $product['name'];
         $img = $product['images'][0]['image_url'] ?? null;
@@ -138,10 +88,7 @@ if (preg_match('#^/products/([^/?#]+)#', $path, $m)) {
     }
 } elseif (preg_match('#^/main-categories/([^/?#]+)#', $path, $m)) {
     $slug = rawurlencode($m[1]);
-    $debugInfo['matched'] = 'category';
-    $debugInfo['slug'] = $m[1];
     $cat = fetch_json($BACKEND . '/api/main-categories/' . $slug);
-    $debugInfo['api'] = is_array($cat) ? ['ok' => true, 'name' => $cat['name'] ?? null, 'image_url' => $cat['image_url'] ?? null] : ['ok' => false];
     if ($cat && !empty($cat['name'])) {
         $name = (string) $cat['name'];
         $img = $cat['image_url'] ?? null;
@@ -155,10 +102,9 @@ if (preg_match('#^/products/([^/?#]+)#', $path, $m)) {
     }
 }
 
-if ($debug) {
+if (isset($_GET['debug_og']) && $_GET['debug_og'] === '1') {
     header('Content-Type: application/json; charset=UTF-8');
-    $debugInfo['og'] = $og;
-    echo json_encode($debugInfo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    echo json_encode(['path' => $path, 'isBot' => $isBot, 'og' => $og], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
     exit;
 }
 
@@ -192,7 +138,6 @@ if ($og && $isBot) {
     exit;
 }
 
-// Non-bot (or no OG data): serve the SPA.
 if (!is_file($INDEX)) {
     http_response_code(404);
     header('Content-Type: text/plain; charset=UTF-8');
