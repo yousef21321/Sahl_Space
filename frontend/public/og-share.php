@@ -72,7 +72,7 @@ function image_abs(?string $url, string $backend, string $default): string
 
 $og = null;
 
-if (preg_match('#^/products/([^/?#]+)#', $path, $m)) {
+if (preg_match('~^/products/([^/?#]+)~', $path, $m)) {
     $slug = rawurlencode($m[1]);
     $product = fetch_json($BACKEND . '/api/products/' . $slug);
     if ($product && !empty($product['name'])) {
@@ -86,7 +86,7 @@ if (preg_match('#^/products/([^/?#]+)#', $path, $m)) {
             'type' => 'product',
         ];
     }
-} elseif (preg_match('#^/main-categories/([^/?#]+)#', $path, $m)) {
+} elseif (preg_match('~^/main-categories/([^/?#]+)~', $path, $m)) {
     $slug = rawurlencode($m[1]);
     $cat = fetch_json($BACKEND . '/api/main-categories/' . $slug);
     if ($cat && !empty($cat['name'])) {
