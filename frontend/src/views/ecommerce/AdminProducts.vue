@@ -347,6 +347,13 @@ async function save() {
       if (form.value.star_rating !== undefined && form.value.star_rating !== null) payload.star_rating = form.value.star_rating
       if (form.value.sold_count !== undefined && form.value.sold_count !== null) payload.sold_count = form.value.sold_count
       await api.put(`/api/products/${form.value.id}`, payload)
+
+      for (const file of newImages.value) {
+        const imageData = new FormData()
+        imageData.append('image', file)
+        await api.post(`/api/products/${form.value.id}/images`, imageData)
+      }
+
       toast.success('Product updated.')
     } else {
       const fd = new FormData()
@@ -382,9 +389,7 @@ async function save() {
       for (const file of newImages.value) {
         fd.append('images[]', file)
       }
-      await api.post('/api/products', fd, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      })
+      await api.post('/api/products', fd)
       toast.success('Product created.')
     }
     modalVisible.value = false
@@ -435,9 +440,7 @@ async function uploadImage() {
   const fd = new FormData()
   fd.append('image', imageFile.value)
   try {
-    await api.post(`/api/products/${uploadTargetId.value}/images`, fd, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    })
+    await api.post(`/api/products/${uploadTargetId.value}/images`, fd)
     toast.success('Image uploaded.')
     imageFile.value = null
     imagePreview.value = null
@@ -562,9 +565,7 @@ async function uploadVariantImage() {
   const fd = new FormData()
   fd.append('image', variantImageFile.value)
   try {
-    await api.post(`/api/products/${productId}/variants/${variantId}/images`, fd, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    })
+    await api.post(`/api/products/${productId}/variants/${variantId}/images`, fd)
     toast.success('Variant image uploaded.')
     variantImageFile.value = null
     variantImagePreview.value = null
