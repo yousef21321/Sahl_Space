@@ -21,6 +21,8 @@ $isBot = (bool) preg_match(
 );
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$debug = isset($_GET['debug_og']) && $_GET['debug_og'] === '1';
+$debugInfo = ['path' => $path, 'ua' => $ua, 'isBot' => $isBot];
 
 function fetch_json(string $url): ?array
 {
@@ -97,10 +99,15 @@ function image_abs(?string $url, string $backend, string $default): string
 }
 
 $og = null;
+$debugInfo['matched'] = null;
+$debugInfo['api'] = null;
 
 if (preg_match('#^/products/([^/?#]+)#', $path, $m)) {
     $slug = rawurlencode($m[1]);
+    $debugInfo['matched'] = 'product';
+    $debugInfo['slug'] = $m[1];
     $product = fetch_json($BACKEND . '/api/products/' . $slug);
+    $debugInfo['api'] = is_array($product) ? ['ok' => true, 'name' => $product['name'] ?? null, 'has_images' => !empty($product['images'])] : ['ok' => false];
     if ($product && !empty($product['name'])) {
         $name = (string) $product['name'];
         $img = $product['images'][0]['image_url'] ?? null;
@@ -114,7 +121,10 @@ if (preg_match('#^/products/([^/?#]+)#', $path, $m)) {
     }
 } elseif (preg_match('#^/main-categories/([^/?#]+)#', $path, $m)) {
     $slug = rawurlencode($m[1]);
+    $debugInfo['matched'] = 'category';
+    $debugInfo['slug'] = $m[1];
     $cat = fetch_json($BACKEND . '/api/main-categories/' . $slug);
+    $debugInfo['api'] = is_array($cat) ? ['ok' => true, 'name' => $cat['name'] ?? null, 'image_url' => $cat['image_url'] ?? null] : ['ok' => false];
     if ($cat && !empty($cat['name'])) {
         $name = (string) $cat['name'];
         $img = $cat['image_url'] ?? null;
@@ -126,6 +136,13 @@ if (preg_match('#^/products/([^/?#]+)#', $path, $m)) {
             'type' => 'website',
         ];
     }
+}
+
+if ($debug) {
+    header('Content-Type: application/json; charset=UTF-8');
+    $debugInfo['og'] = $og;
+    echo json_encode($debugInfo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    exit;
 }
 
 if ($og && $isBot) {
