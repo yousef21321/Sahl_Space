@@ -36,9 +36,17 @@ function fetch_json(string $url): ?array
             CURLOPT_TIMEOUT => 4,
             CURLOPT_CONNECTTIMEOUT => 3,
             CURLOPT_HTTPHEADER => ['Accept: application/json', 'User-Agent: SahlSpace-OG/1.0'],
+            CURLOPT_SSL_VERIFYPEER => true,
         ]);
         $raw = curl_exec($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($raw === false || $status < 200 || $status >= 300) {
+            // Retry once without strict SSL verification (some cPanel servers miss CA bundle).
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+            $raw = curl_exec($ch);
+            $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        }
         curl_close($ch);
         if ($raw === false || $status < 200 || $status >= 300) {
             $raw = false;
@@ -52,8 +60,17 @@ function fetch_json(string $url): ?array
                 'ignore_errors' => true,
                 'header' => "Accept: application/json\r\nUser-Agent: SahlSpace-OG/1.0\r\n",
             ],
+            'ssl' => [
+                'verify_peer' => false,
+                'verify_peer_name' => false,
+            ],
         ]);
         $raw = @file_get_contents($url, false, $ctx);
+    }
+
+    if (($raw === false || $raw === '') && function_exists('shell_exec')) {
+        $cmd = 'curl -sL --max-time 5 -H ' . escapeshellarg('Accept: application/json') . ' -H ' . escapeshellarg('User-Agent: SahlSpace-OG/1.0') . ' ' . escapeshellarg($url);
+        $raw = @shell_exec($cmd);
     }
 
     if ($raw === false || $raw === '') {
